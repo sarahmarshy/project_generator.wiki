@@ -36,7 +36,7 @@ At the very least, all tools must have:
 * A ```get_mcu_definition(projec_file,mcu)``` method. This will be explained a little later.
 
 ##The Specific Steps
-1. Create the tool's class. 
+1. Create the tool's class with [the essentials](https://github.com/sarahmarshy/project_generator/wiki/Adding-New-Tools#the-essentials). 
 
 2. Find the tool.py file of project_generator. 
   * You will need to decide how you want the tool to be aliased.
