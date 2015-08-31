@@ -10,7 +10,7 @@ At the very least, all tools must have:
     * This template should be held in the templates folder of pgen.
 
 * A static ```get_toolnames()``` method that returns a list of potential toolnames.
-    * This will determine the potential aliases of a tool. For example, the ```get_toolnames()``` method of Eclipse returns ```['eclipse_make_gcc_arm, 'make_gcc_arm']```. This means that any project which defines 'make_gcc_arm' as its supported tool will also support eclipse. If the new tool has this inheritance property, you will need to take steps to ensure that the inheritance relationship is properly defined in the class.
+    * This will determine the potential aliases of a tool. For example, the ```get_toolnames()``` method of Eclipse returns ```['eclipse_make_gcc_arm', 'make_gcc_arm']```. This means that any project which defines 'make_gcc_arm' as its supported tool will also support eclipse. If the new tool has this inheritance property, you will need to take steps to ensure that the inheritance relationship is properly defined in the class.
 
 * A static ```get_toolchain()``` method that returns a single string, the toolchain of a tool. Eclipse's ```get_toolchain()``` method returns 'make_gcc_arm' because exporting for eclipse will generate a makefile, and uses the same macros/flags as a GCC project.
 
