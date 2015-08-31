@@ -50,7 +50,7 @@ At the very least, all tools must have:
     * You can use these settings when calling the build command. You can see Uvision's usage [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L220).
 
 4. When generate is called, your tool is initialized. A project's data and settings will be passed to the tool in its constructor. 
-   * Tool's constructor usage seen [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L289).
+   * Tool's constructor usage seen [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L283).
    * The data passed in self.project is defined [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74)
        * This data will be available to be injected into your Jinja2 template.
        * I will explain this data a little more clearly in the next section.
