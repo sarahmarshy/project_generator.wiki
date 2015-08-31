@@ -45,20 +45,20 @@ At the very least, all tools must have:
 
 3. You will need to add some settings to the current settings class. This will be the environment variable used by the tool for building, or the path to its executable for building. This will vary by tool.
     * You can see Uvision's settings [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/settings.py#L39).
-    * You can use these settings when calling the build command. You can see uvision's usage [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L220).
+    * You can use these settings when calling the build command. You can see Uvision's usage [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L220).
 
 4. When generate is called, your tool is initialized. A project's data and settings will be passed to the tool in its constructor. 
    * Tool's constructor usage seen [here].(https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L289).
    * The data passed in self.project is defined [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74)
-       * This data will be availabe to be injected into your Jinja2 template.
+       * This data will be available to be injected into your Jinja2 template.
        * I will explain this data a little more clearly in the next section.
 
 ##Project Data
 This data is scraped from yaml files, where created using pgen's create command, or typed by hand.
 
-As linked above, you can see the [structure](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74) of a project's dicionary.
+As linked above, you can see the [structure](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74) of a project's dictionary.
 
-The table below will exlpain the kind of data held in each key. [Internal] marks that the dictionary data is used only in project.py, and shouldn't be bothered with in a tool class.
+The table below will explain the kind of data held in each key. [Internal] marks that the dictionary data is used only in project.py, and shouldn't be bothered with in a tool class.
 
 | Dictionary Key | Data Held |
 | -------------- | --------- |
