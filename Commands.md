@@ -1,32 +1,21 @@
 <a name='Commands'/>
-### Commands
+## Commands
+### generate
 
-There are 6 main commands, many of them have subcommands available:
-- export - to export a project
-- build - to build a project
-- list - to list targets, tools or projects
-- init - to create a project record from a directory
-- clean - to clean generated projects
-- import - provide a valid project for extracting mcu definition to yaml format
-
-It's advised if you are having problems with any commands, turn on the debug messages to see what is going on, that helps also for reporting bugs.
-
-### export
-
-Export defined projects.
+Generate a project file for a specified tool.
 
 Arguments:
 
-- -f - Projects.yaml file path
-- -p - The name of the project you want to export. If not specified, all projects within projects in the projects.yaml are exported
-- -t - The tool name (uvision, iar and so on). If not specified, tools are checked in records (tool_supported).
-- -b - Build the exported project. Not every tool supportes building a project
-- -defdir - The pgen definitions directory, to overwrite the default pgen definitions. Useful when you have your own clone of pgen definitions (for example when adding new targes/mcu), pgen uses the specified clone.
+- -f - Projects.yaml file path, default is the hidden .projects.yaml created using the create command.
+- -p - The name of the project you want to export. If not specified, all projects within projects in the .projects.yaml are exported
+- -t - The tool name (uvision, iar and so on). 
+- -i - Directories to be ignored when generating project files. Provide space seperated regular expressions, for example .*build.* will ignore any variation of a directory with the name build in it.
+- -defdir - The pgen target definitions directory, to overwrite the default pgen definitions. Useful when you have your own clone of pgen definitions (for example when adding new targes/mcu), pgen uses the specified [clone](https://github.com/sarahmarshy/pgen_definitions). 
 - -c - Copy all files defined for a project to exported directory
 
 ### build
 
-This command currently exports first a project, then builds it. Not all tools supports building.
+This command builds a project specified by a project record.
 
 Arguments:
 - -f - Projects.yaml file path
@@ -52,15 +41,6 @@ Arguments:
 - -name - The project name
 - -tar - The target name for the project
 - -dir - The directory selection for scanning (defualt is None, scan all within a directory pgen is executed)
-
-### clean
-
-This command removes pgen related files and folders. If pgen generates data to various folders (for example per project a directory somewhere), this command will remove those folders.
-
-Arguments:
-- -f - the main project yaml file
-- -p - the project name which should be cleaned (removed)
-- t - the tool name (if not specified, tools are taken from tools_supported)
 
 ### import
 
