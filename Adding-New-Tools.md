@@ -6,7 +6,7 @@ At the very least, all tools must have:
     * This class should inherit from both the Exporter and Builder classes.
     * This class should take two dictionaries when initialized : project data and settings.
 
-* A Jinja2 compatible template, see the documentation [here](http://jinja.pocoo.org/). 
+* A Jinja2 compatible template, see the [documentation ](http://jinja.pocoo.org/). 
     * This template should be held in the templates folder of pgen.
 
 * A static ```get_toolnames()``` method that returns a list of potential toolnames.
@@ -40,18 +40,18 @@ At the very least, all tools must have:
 
 2. Find the tool.py file of project_generator. 
   * You will need to decide how you want the tool to be aliased.
-  * You can see how the current tools are aliased [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tool.py#L29).
+  * You can see how the current tools are [aliased](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tool.py#L29).
       * As you can see, a user can specify an eclipse project as simple 'eclipse', but that will resolve to its "formal" name, 'eclipse_make_gcc_arm'. 
   * You'll need to link to your tool's class in the ```TOOLS_DICT``` variable. 
       * Be sure to import the class.
 
 3. You will need to add some settings to the current settings class. This will be the environment variable used by the tool for building, or the path to its executable for building. This will vary by tool.
-    * You can see Uvision's settings [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/settings.py#L39).
-    * You can use these settings when calling the build command. You can see Uvision's usage [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L220).
+    * You can see Uvision's [settings](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/settings.py#L39).
+    * You can use these settings when calling the build command. You can see Uvision's [implementation](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L220) of build.
 
 4. When generate is called, your tool is initialized. A project's data and settings will be passed to the tool in its constructor. 
-   * Tool's constructor usage seen [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L283).
-   * The data passed in self.project is defined [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74)
+   * See how tools are [constructed](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L283).
+   * See the data in [```self.project```](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74)
        * This data will be available to be injected into your Jinja2 template.
        * I will explain this data a little more clearly in the next section.
 
