@@ -39,7 +39,7 @@ Arguments:
 - -f - Projects.yaml file path, default is the hidden .projects.yaml created using the create command.
 - -p - Project to list tools for
 
-### Create
+### create
 
 If you want pgen support for a project, this is the command to use. Create scans the repository for files and creates 2 yaml files. The main project file (projects.yaml) and a project yaml file. In the project yaml file , there are all sources/includes and other project related settings which pgen finds in the repository. This creates valid pgen project file if a folder contains one valid project. In case there are many, this command can serve at least as a guidance, the edit yaml file accrodingly to a folder structure to split projects.
 
