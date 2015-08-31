@@ -40,7 +40,7 @@ At the very least, all tools must have:
 
 2. Find the tool.py file of project_generator. 
   * You will need to decide how you want the tool to be aliased.
-  * You can see how the current tools are aliased [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tool.py#L34).
+  * You can see how the current tools are aliased [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tool.py#L29).
       * As you can see, a user can specify an eclipse project as simple 'eclipse', but that will resolve to its "formal" name, 'eclipse_make_gcc_arm'. 
   * You'll need to link to your tool's class in the ```TOOLS_DICT``` variable. 
       * Be sure to import the class.
