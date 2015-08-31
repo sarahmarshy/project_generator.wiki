@@ -33,7 +33,7 @@ Arguments:
 
 ### tools
 
-List targets, tools or projects.
+List tools that a project supports.
 
 Arguments:
 - -f - Projects.yaml file path, default is the hidden .projects.yaml created using the create command.
