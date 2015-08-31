@@ -16,6 +16,7 @@
   * [[Makefile (GCC ARM) - attributes | Tools#wiki-makefile]]
   * [[CoIDE (GCC ARM) - attributes | Tools#wiki-coide]]
   * [[Eclipse (GCC ARM) - attributes | Tools#wiki-eclipse_make_gcc_arm]]
+  * [[Adding Tools | Adding New Tools]]
 
 * [[Templates]]
   * [[uVision template file | Templates#wiki-uvision]]
