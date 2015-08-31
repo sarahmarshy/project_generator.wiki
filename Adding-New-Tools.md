@@ -33,7 +33,7 @@ At the very least, all tools must have:
 | tool_name     | The name of the tool. You can use this variable to edit specific tool error handling within this method|
 | proj_name     | The name of the project being build |
 
-* A ```get_mcu_definition(projec_file,mcu)``` method. This will be explained a little later.
+* A ```get_mcu_definition(project_file,mcu)``` method. This will be explained a little later.
 
 ##The Specific Steps
 1. Create the tool's class with [the essentials](https://github.com/sarahmarshy/project_generator/wiki/Adding-New-Tools#the-essentials). 
