@@ -9,12 +9,12 @@ At the very least, all tools must have:
 * A Jinja2 compatible template, see the documentation [here](http://jinja.pocoo.org/). 
     * This template should be held in the templates folder of pgen.
 
-* A static get_toolnames() method that returns a list of potential toolnames.
-    * This will determine the potential aliases of a tool. I.E. the get_toolnames() method of Eclipse returns ```['eclipse_make_gcc_arm, 'make_gcc_arm']```. This means that any project which defines make_gcc_arm as its supported tool will also support eclipse. If the new tool has this inheritance property, you will need to take steps to ensure that the inheritance relationship is properly defined in the class.
+* A static ```get_toolnames()``` method that returns a list of potential toolnames.
+    * This will determine the potential aliases of a tool. I.E. the ```get_toolnames()``` method of Eclipse returns ```['eclipse_make_gcc_arm, 'make_gcc_arm']```. This means that any project which defines make_gcc_arm as its supported tool will also support eclipse. If the new tool has this inheritance property, you will need to take steps to ensure that the inheritance relationship is properly defined in the class.
 
-* A static get_toolchain() method that returns a single string, the toolchain of a tool. I.E. Eclipse's get_toolchain() method returns 'make_gcc_arm' because exporting for eclipse will generate a makefile, and uses the same macros/flags as a GCC project.
+* A static ```get_toolchain()``` method that returns a single string, the toolchain of a tool. I.E. Eclipse's ```get_toolchain()``` method returns 'make_gcc_arm' because exporting for eclipse will generate a makefile, and uses the same macros/flags as a GCC project.
 
-* A generate_project() method. This method will call the Exporter class's gen_file_jinja method. The parameters of this method are as follows: 
+* A ```generate_project()``` method. This method will call the Exporter class's ```gen_file_jinja(template_file, data, output, dest_path)``` method. The parameters of this method are as follows: 
 
 | Variable Name | Appropriate Data |
 | ------------- | ---------------- |
@@ -24,7 +24,7 @@ At the very least, all tools must have:
 | dest_path     | The path where project files will be output. This information will be scraped from project yamls|
 
 * A build_project() method
-    * This method will call the Builder class's build_command method. The parameters of this method are as follows:
+    * This method will call the Builder class's ```build_command(args, tool, tool_name, proj_name)``` method. The parameters of this method are as follows:
 
 | Variable Name | Appropriate Data |
 | ------------- | ---------------- |
@@ -33,6 +33,8 @@ At the very least, all tools must have:
 | tool_name     | The name of the tool. You can use this variable to edit specific tool error handling within this method|
 | proj_name     | The name of the project being build |
 
+* A ```get_mcu_definition(projec_file,mcu)``` method. This will be explained a little later.
+
 ##The Specific Steps
 1. Create the tool's class. 
 
@@ -40,7 +42,7 @@ At the very least, all tools must have:
   * You will need to decide how you want the tool to be aliased.
   * You can see how the current tools are aliased [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tool.py#L34).
       * As you can see, a user can specify an eclipse project as simple 'eclipse', but that will resolve to its "formal" name, 'eclipse_make_gcc_arm'. 
-  * You'll need to link to your tool's class in the TOOLS_DICT area. 
+  * You'll need to link to your tool's class in the ```TOOLS_DICT``` variable. 
       * Be sure to import the class.
 
 3. You will need to add some settings to the current settings class. This will be the environment variable used by the tool for building, or the path to its executable for building. This will vary by tool.
@@ -75,12 +77,29 @@ The table below will explain the kind of data held in each key. [Internal] marks
 | source_files_obj | Sources with a .o or .obj extension. The key will be the group name. Value is the path to source. |
 | source_files_a | Sources with a .ar or .a extension. The key will be the group name. Value is the path to source. |
 | macros         | List of macros associated with a project. |
-| output_dir     | ['output_dir']['path'] path to the project file. ['ouput_dir']['rel_path'] [Internal] used to calculate relative paths from project file to source/includes.
+| output_dir     | ```['output_dir']['path']``` path to the project file. ```['ouput_dir']['rel_path']``` [Internal] used to calculate relative paths from project file to source/includes.
 | target |  Instance of [target class] (https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/targets.py#L25) with information like core, boolean if it has an fpu, vendor, and supported tools. |
 | template | Path to a template defined in yaml, otherwise you can use pgen templates. |
 | output_type | 'exe' or 'lib' |
 
+##Creating a Template
+
+Your template should use the syntax defined by the above Jinja2 link. It will utilize the data defined above. 
+
+###Tips
+
+* Create a valid project file with the desired tool
+* View the template in a text editor
+* Find any project specific data like source files, include paths, macros, linker files, target definitions, etc. 
+    * Substitute this data with the correct variables from the above defined dictionary
+    * The project data may need to be manipulated a bit in the tool class to fit the requirements of a tool
+* Find any tool specific information and create your tool class's get_mcu_defition method around this
+    * You can see Uvision's implementation [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L228)
+    * This will allow users to define targets with the required information for this tool
+    * You can use the target information later by calling the target class's [get_tool_configuration](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/targets.py#L35) method 
+        * This will allow you to inject the correct tool specific information about a target into your Jinja2 template.
+    * Make sure in the ```mcu['tool_specific'][tool_name]``` that ```tool_name``` lines up with ```get_toolnames()``` static method discussed earlier. 
+
 
 
     
-
