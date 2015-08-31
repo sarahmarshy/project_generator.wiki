@@ -3,7 +3,7 @@ It may become necessary to add more tools to pgen, as needed.
 ##The Essentials
 At the very least, all tools must have:
 * Their own class in the tools folder of pgen.
-    * This class should inherit from both the exporter and builder classes.
+    * This class should inherit from both the Exporter and Builder classes.
     * This class should take two dictionaries when initialized : project data and settings
 
 * A Jinja2 compatible template, see the documentation [here](http://jinja.pocoo.org/). 
