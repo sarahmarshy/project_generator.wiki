@@ -95,8 +95,8 @@ Your template should use the syntax defined by the above Jinja2 link. It will ut
     * The project data may need to be manipulated a bit in the tool class to fit the requirements of a tool
 * Find any tool specific information and create your tool class's get_mcu_defition method around this
     * You can see Uvision's implementation [here](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/tools/uvision.py#L228)
-    * This will allow users to define targets with the required information for this tool
-    * You can use the target information later by calling the target class's [get_tool_configuration](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/targets.py#L35) method 
+    * This will allow users to call pgen's ```import``` command and define targets with the required information for this tool
+    * You can use the target information later by calling the target class's [```get_tool_configuration(tool)```](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/targets.py#L35) method 
         * This will allow you to inject the correct tool specific information about a target into your Jinja2 template.
     * Make sure in the ```mcu['tool_specific'][tool_name]``` that ```tool_name``` lines up with ```get_toolnames()``` static method discussed earlier. 
 
