@@ -51,7 +51,7 @@ At the very least, all tools must have:
 
 4. When generate is called, your tool is initialized. A project's data and settings will be passed to the tool in its constructor. 
    * See how tools are [constructed](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L283).
-   * See the data in [```self.project```](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L74)
+   * See the data in [```self.project```](https://github.com/sarahmarshy/project_generator/blob/pgen_simple/project_generator/project.py#L72)
        * This data will be available to be injected into your Jinja2 template.
        * I will explain this data a little more clearly in the next section.
 
